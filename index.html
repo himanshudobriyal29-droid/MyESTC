@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyESTC</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 50px;
+            background: #e8eefc;
+            overflow: hidden;
+        }
+
+        .splash {
+            position: relative;
+            width: 360px;
+            height: 640px;
+            overflow: hidden;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .splash-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: fill;
+        }
+
+        /* Working loading bar */
+        .loader {
+            position: absolute;
+            left: 50%;
+            bottom: 42px;
+            transform: translateX(-50%);
+            width: 58%;
+            height: 6px;
+            background: #e0e6ed;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            width: 0%;
+            height: 100%;
+            background: #1a73e8;
+            border-radius: 20px;
+            animation: loading 3s linear forwards;
+        }
+        .loading-text {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #1a73e8;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+        @keyframes loading {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                background: #e8eefc;
+            }
+
+            .splash {
+                width: 94vw;
+                height: 87vh;
+            
+                border-radius: 22px;
+            }
+
+            .loader {
+                bottom: 70px;
+                width: 30%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="splash">
+
+        <img
+            class="splash-image"
+            src="images/MyESTC_splash_without_loading.png"
+            alt="MyESTC Splash Screen"
+        >
+
+        <div class="loader">
+    <div class="loader-progress"></div>
+</div>
+
+<div class="loading-text">
+    Loading...
+</div>
+
+    </div>
+
+<script>
+setTimeout(function() {
+    window.location.href = "Login.html";
+}, 3000);
+</script>
+
+</body>
+</html>
